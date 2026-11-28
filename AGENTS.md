@@ -42,6 +42,7 @@ Tool arguments that become host file paths (memory dumps, config snapshots, spri
 | Variable | Effect |
 | --- | --- |
 | `C64BRIDGE_ALLOWED_DIRS` | Extra directories for host file paths in tool arguments, separated by the path delimiter; `*` disables the check. |
+| `C64BRIDGE_DEPLOY_ROOTS` | Device folders `c64_deploy` may write below, separated by commas. Unset: `c64_deploy` refuses every upload. |
 | `C64BRIDGE_ACCESS` | `full` (default), `no-destructive` or `read-only`. Limits which operations may be called; read on every call. |
 | `C64BRIDGE_HTTP_TOKEN` | Bearer token required (`Authorization: Bearer <token>`) by the optional HTTP transport (`--http`), which also accepts only loopback Host and Origin headers. Without a token, any local process that can reach 127.0.0.1 on the port can call every tool. |
 | `C64BRIDGE_DIAGNOSTICS_KEEP` | Number of diagnostics files kept at startup (default 200; files older than 30 days are always removed). |
@@ -116,6 +117,7 @@ If a workflow description starts listing tool calls outside `.github/skills`, tr
 - SIDWave offline (`c64_sound`, no playback): `formats`, `inspect`, `convert`, `validate`, `lint`, `format`, `compile` (PRG, PSID or game build), `render`, `extract_instruments`, `compose`, `complete`, `transform`, `retarget`, `reconstruct` (experimental), `analyze_music`, `compare`, `sid_info`, `sid_edit`, `preserve`. Each takes `inputPath` or inline `sidwave`, writes a new file below `artifacts/sidwave/` (a score with `imports`: next to its input file) unless `outputPath` is given, and replaces a file only with `overwrite: true`. Report losses, the `reconstruct` verdict and `approximate: true` (SID and register trace recovery, ABC, JCH, SID Factory II and CheeseCutter) unchanged. `convert` writes SID Factory II and CheeseCutter files only with `driverPath`, a driver file of the user. `forDevice: true` (`compile`, `retarget`) uses the machine's clock and, on Ultimate hardware with a socket chip at `$D400`, its SID model; it does not read the SID count, so pass `sids` to `retarget`
 - Graphics: `c64_graphics` (PETSCII, sprites, `capture_frame`). `capture_frame` omits raw pixels unless `includePixels: true`; `format: "png"` returns viewable images (at most 4 frames; raw output is capped at 2 MiB, as for `capture_samples`).
 - Debugging (VICE): `c64_debug` (checkpoints, registers, stepping, `wait_for_state`, `diagnose` for a crash verdict; `profile_border` for raster time from `$D020` marker colours, also on the C64U/U64 video stream), `c64_vice` (resources, `snapshot_save`, `snapshot_restore`, `version`)
+- Deploy: `c64_deploy` uploads a host file or folder to the device over FTP (`dryRun`, `uppercase`); see [doc/deploy.md](doc/deploy.md)
 - Streaming and extraction: `c64_stream` (C64U), `c64_extract` (sprites, charset, memory dump, firmware health)
 - Batching: `c64_batch` runs several tool calls in one request
 - Knowledge & RAG: `c64_rag` (`basic`, `asm`, `docs`; queries at most 500 characters)
