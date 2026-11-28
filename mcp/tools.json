@@ -3994,6 +3994,106 @@
         ],
         "effect": "destructive"
       }
+    },
+    {
+      "name": "c64_watch",
+      "title": "Listen to the video stream and return the latest frame as a PNG without contacting the device.",
+      "description": "Passive view of the device screen. The device streams video to this computer; this listens and keeps the newest frame. Set C64BRIDGE_VIDEO_LISTEN to listen from server start.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "status",
+              "snapshot",
+              "start",
+              "record",
+              "stop"
+            ],
+            "description": "Selects the operation."
+          },
+          "waitMs": {
+            "type": "integer",
+            "description": "When no frame has arrived yet, wait up to this long for one (default 2000).",
+            "minimum": 0,
+            "maximum": 30000
+          },
+          "maxAgeMs": {
+            "type": "integer",
+            "description": "Ask for a fresh frame when the newest is older than this (default 1000). The frame's age is always reported.",
+            "minimum": 0,
+            "maximum": 600000
+          },
+          "port": {
+            "type": "integer",
+            "description": "UDP port to listen on (default 11000).",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "anySource": {
+            "type": "string",
+            "description": "Set to \"yes\" to accept packets from any sender instead of only the device.",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "seconds": {
+            "type": "integer",
+            "description": "How long to record (default 5).",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "fps": {
+            "type": "integer",
+            "description": "Frames per second to keep (default 10; a follower server sees at most 4).",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "format": {
+            "type": "string",
+            "description": "gif (default) saves one animated GIF; png saves a numbered PNG per frame.",
+            "enum": [
+              "gif",
+              "png"
+            ]
+          },
+          "background": {
+            "type": "string",
+            "description": "Set to \"yes\" to return at once and keep recording; the file appears when the time is up. Lets you drive the device while it records.",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          }
+        },
+        "required": [
+          "op"
+        ],
+        "description": "Watch operations.\n\nOperations:\n- status: Whether the watcher listens and what it has received.\n- snapshot: The newest frame as a PNG. Optional: waitMs, maxAgeMs.\n- start [write]: Start listening. Optional: port, anySource.\n- record [write]: Record a clip to a file on this computer. Optional: seconds, fps, format, background.\n- stop [write]: Stop listening.",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "domain": "watch",
+        "lifecycle": "request-response",
+        "platforms": [
+          "c64u"
+        ],
+        "operationEffects": {
+          "status": "read",
+          "snapshot": "read",
+          "record": "write",
+          "start": "write",
+          "stop": "write"
+        }
+      }
     }
   ]
 }

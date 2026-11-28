@@ -468,7 +468,7 @@ Every runtime environment variable documented in `mcp.json` can be set in your M
 
 <!-- AUTO-GENERATED:MCP-DOCS-START -->
 
-This MCP server exposes **18 tools**, **54 resources**, and **11 prompts** for controlling your Commodore 64.
+This MCP server exposes **19 tools**, **54 resources**, and **11 prompts** for controlling your Commodore 64.
 
 See the [hardening behavior guide](doc/hardening-behavior.md) for host path restrictions, argument limits, task retention, cancellation and verification semantics.
 
@@ -744,6 +744,18 @@ VICE resources, snapshots.
 | `snapshot_restore` | Restore snapshot. | `path` | — |  |  | ✅ |
 | `snapshot_save` | Save snapshot. | `path` | — |  |  | ✅ |
 | `version` | VICE version. | — | — |  |  | ✅ |
+
+#### c64_watch
+
+Passive view of the device screen. The device streams video to this computer; this listens and keeps the newest frame. Set C64BRIDGE_VIDEO_LISTEN to listen from server start.
+
+| Operation | Description | Required Inputs | Optional Inputs | C64U | U2 | VICE |
+| --- | --- | --- | --- | --- | --- | --- |
+| `record` | Record a clip to a file on this computer. | — | `seconds`, `fps`, `format`, `background` | ✅ |  |  |
+| `snapshot` | The newest frame as a PNG. | — | `waitMs`, `maxAgeMs` | ✅ |  |  |
+| `start` | Start listening. | — | `port`, `anySource` | ✅ |  |  |
+| `status` | Whether the watcher listens and what it has received. | — | — | ✅ |  |  |
+| `stop` | Stop listening. | — | — | ✅ |  |  |
 
 ### Resources
 
