@@ -3944,6 +3944,56 @@
         ],
         "effect": "destructive"
       }
+    },
+    {
+      "name": "c64_deploy",
+      "title": "Copy files from the computer running this server into an allowed device folder.",
+      "description": "Upload a local file or folder to the device over FTP. Writes only below the device folders listed in C64BRIDGE_DEPLOY_ROOTS; with that variable unset it refuses. Existing files of the same name are replaced.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "localPath": {
+            "type": "string",
+            "description": "File or folder on the computer running this server. A folder's contents are uploaded; symbolic links and names starting with '.' are skipped.",
+            "minLength": 1
+          },
+          "remotePath": {
+            "type": "string",
+            "description": "Device folder to upload into, for example /sd/u64bbs. It must be, or lie below, a folder listed in C64BRIDGE_DEPLOY_ROOTS. Missing folders are created.",
+            "minLength": 1
+          },
+          "uppercase": {
+            "type": "boolean",
+            "description": "Store names in upper case, as a C64 file system expects. Default false.",
+            "default": false
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "List what would be uploaded and write nothing. Default false.",
+            "default": false
+          }
+        },
+        "required": [
+          "localPath",
+          "remotePath"
+        ],
+        "description": "Arguments for uploading a file or folder to the device over FTP.",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "domain": "deploy",
+        "lifecycle": "request-response",
+        "platforms": [
+          "c64u"
+        ],
+        "effect": "destructive"
+      }
     }
   ]
 }

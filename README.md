@@ -468,7 +468,7 @@ Every runtime environment variable documented in `mcp.json` can be set in your M
 
 <!-- AUTO-GENERATED:MCP-DOCS-START -->
 
-This MCP server exposes **17 tools**, **54 resources**, and **11 prompts** for controlling your Commodore 64.
+This MCP server exposes **18 tools**, **54 resources**, and **11 prompts** for controlling your Commodore 64.
 
 See the [hardening behavior guide](doc/hardening-behavior.md) for host path restrictions, argument limits, task retention, cancellation and verification semantics.
 
@@ -527,6 +527,12 @@ Grouped entry point for VICE debugger operations (breakpoints, registers, steppi
 | `step_return` | Continue execution until the current routine returns. | — | — |  |  | ✅ |
 | `toggle_checkpoint` | Enable or disable a checkpoint by id. | `id`, `enabled` | — |  |  | ✅ |
 | `wait_for_state` | Wait until the CPU is stopped (checkpoint or step) and, with expectedPC, PC equals it, or the timeout elapses. Without a debug session the registers are polled. | — | `expectedPC`, `timeoutMs=5000`, `pollMs=100` |  |  | ✅ |
+
+#### c64_deploy
+
+Upload a local file or folder to the device over FTP. Writes only below the device folders listed in C64BRIDGE_DEPLOY_ROOTS; with that variable unset it refuses. Existing files of the same name are replaced.
+
+_No operations defined._
 
 #### c64_disk
 
