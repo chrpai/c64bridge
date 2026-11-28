@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import "./bootstrap/stdio-logger.js";
+import { startVideoWatchFromEnv } from "./videoWatch.js";
 import { pruneRunArtifacts } from "./runArtifacts.js";
 import { createServer, type IncomingHttpHeaders } from "node:http";
 import { timingSafeEqual } from "node:crypto";
@@ -738,6 +739,8 @@ async function main() {
   }
 
   await logConnectivity(client, baseUrl, config.networkPassword, { vicePrewarm: config.vicePrewarm });
+  const watchNote = await startVideoWatchFromEnv(process.env, new URL(baseUrl).hostname);
+  if (watchNote) console.error(watchNote);
   
   writeDiagnosticEvent("server_ready", {
     diagnosticsFile: diagnostics.filePath,

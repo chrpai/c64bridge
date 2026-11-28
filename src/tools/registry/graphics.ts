@@ -24,8 +24,11 @@ import {
 import { jsonResult } from "../responses.js";
 import { VIC_PALETTE } from "../../vicBitmap.js";
 import type { ToolResponseContentImage } from "../types.js";
+import { videoWatcher } from "../../videoWatch.js";
+import type { CapturedFrame } from "../../streamCapture.js";
 import {
   ToolError,
+  ToolExecutionError,
   ToolValidationError,
   toolErrorResult,
   unknownErrorResult,
@@ -210,7 +213,20 @@ const graphicsOperations: GroupedOperationConfig[] = [
         }
 
         // VICE's default inner-area crop hides border effects; retain its full display canvas.
-        const capture = await ctx.client.captureFrames({ count: parsed.count, includeBorder: true });
+        // A running video watcher already owns the stream: use its frames rather than binding a second port
+        // (which would also repoint the device's stream away from the watcher).
+        const watched = videoWatcher.listening
+          ? await videoWatcher.collectFrames(parsed.count ?? 1, 40, 5000)
+          : [];
+        if (videoWatcher.listening && watched.length === 0) {
+          throw new ToolExecutionError(
+            "The video watcher is listening but no fresh frame arrived. Check c64_watch status, or c64_watch stop to capture without it.",
+          );
+        }
+        const capture: { backend: string; frames: readonly CapturedFrame[]; warnings?: readonly string[] } =
+          watched.length > 0
+            ? { backend: "watcher", frames: watched }
+            : await ctx.client.captureFrames({ count: parsed.count, includeBorder: true });
         const includePixels = parsed.includePixels === true;
         const encoding = parsed.encoding ?? "base64";
         if (includePixels) {

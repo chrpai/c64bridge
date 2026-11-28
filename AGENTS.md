@@ -43,6 +43,10 @@ Tool arguments that become host file paths (memory dumps, config snapshots, spri
 | --- | --- |
 | `C64BRIDGE_ALLOWED_DIRS` | Extra directories for host file paths in tool arguments, separated by the path delimiter; `*` disables the check. |
 | `C64BRIDGE_DEPLOY_ROOTS` | Device folders `c64_deploy` may write below, separated by commas. Unset: `c64_deploy` refuses every upload. |
+| `C64BRIDGE_VIDEO_LISTEN` | UDP port on which `c64_watch` listens for the device's video stream from server start (for example `11000`). Unset: the watcher starts only with `c64_watch` `start`. |
+| `C64BRIDGE_VIDEO_BIND` | Local address `c64_watch` binds (default all interfaces). |
+| `C64BRIDGE_VIDEO_SHARE_DIR` | Folder in which the server that owns the video port shares its newest frame with other servers (default `~/.c64bridge/video`). |
+| `C64BRIDGE_CLIP_DIR` | Folder for `c64_watch` `record` clips (default `~/.c64bridge/clips`). |
 | `C64BRIDGE_ACCESS` | `full` (default), `no-destructive` or `read-only`. Limits which operations may be called; read on every call. |
 | `C64BRIDGE_HTTP_TOKEN` | Bearer token required (`Authorization: Bearer <token>`) by the optional HTTP transport (`--http`), which also accepts only loopback Host and Origin headers. Without a token, any local process that can reach 127.0.0.1 on the port can call every tool. |
 | `C64BRIDGE_DIAGNOSTICS_KEEP` | Number of diagnostics files kept at startup (default 200; files older than 30 days are always removed). |
@@ -118,6 +122,7 @@ If a workflow description starts listing tool calls outside `.github/skills`, tr
 - Graphics: `c64_graphics` (PETSCII, sprites, `capture_frame`). `capture_frame` omits raw pixels unless `includePixels: true`; `format: "png"` returns viewable images (at most 4 frames; raw output is capped at 2 MiB, as for `capture_samples`).
 - Debugging (VICE): `c64_debug` (checkpoints, registers, stepping, `wait_for_state`, `diagnose` for a crash verdict; `profile_border` for raster time from `$D020` marker colours, also on the C64U/U64 video stream), `c64_vice` (resources, `snapshot_save`, `snapshot_restore`, `version`)
 - Deploy: `c64_deploy` uploads a host file or folder to the device over FTP (`dryRun`, `uppercase`); see [doc/deploy.md](doc/deploy.md)
+- Watching: `c64_watch` (`status`, `snapshot`, `record`, `start`, `stop`) shows the device screen from its video stream without contacting the device; `c64_graphics` `capture_frame` uses it while it listens. See [doc/watch.md](doc/watch.md)
 - Streaming and extraction: `c64_stream` (C64U), `c64_extract` (sprites, charset, memory dump, firmware health)
 - Batching: `c64_batch` runs several tool calls in one request
 - Knowledge & RAG: `c64_rag` (`basic`, `asm`, `docs`; queries at most 500 characters)
